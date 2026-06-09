@@ -708,52 +708,121 @@
       max-height: 280px;
     }
 
+.mobile-header,
+.mobile-menu {
+  display: none;
+}
+
     @media (max-width: 950px) {
 
   .layout {
-    display: block;
+    display: block !important;
   }
 
   .sidebar {
-    position: relative;
-    width: 100%;
-    min-height: auto;
-    height: auto;
-    left: auto;
-    top: auto;
-    overflow: visible;
-    padding: 22px 18px;
-    background-position: center bottom;
+    display: none !important;
+  }
+
+  .mobile-header {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #002f6c;
+    color: white;
+    padding: 16px 18px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mobile-header button {
+    border: none;
+    background: white;
+    color: #002f6c;
+    font-size: 1.4rem;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-weight: 900;
+  }
+
+  .mobile-menu {
+    display: none;
+    background: #003b7a;
+    padding: 12px;
+  }
+
+  .mobile-menu.show {
+    display: grid;
+    gap: 10px;
+  }
+
+  .mobile-menu a {
+    color: white;
+    text-decoration: none;
+    background: rgba(255,255,255,0.12);
+    padding: 13px 15px;
+    border-radius: 14px;
+    font-weight: 800;
   }
 
   .main {
-    margin-left: 0;
-    width: 100%;
-    max-width: 100%;
-    padding: 16px;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 14px;
     overflow-x: hidden;
   }
 
-  .topbar {
-    padding: 20px;
-  }
-
-  .topbar h2 {
-    font-size: 1.6rem;
-    line-height: 1.2;
-  }
-
   .dashboard-mini-bar {
+    justify-content: flex-start;
     flex-wrap: wrap;
     gap: 10px;
   }
 
+  .topbar {
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .topbar h2 {
+    font-size: 1.65rem;
+    line-height: 1.2;
+  }
+
   .card-hms {
-    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 24px;
+    margin-bottom: 16px;
+  }
+
+  .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
   }
 
   .chart-box {
-    height: 280px;
+    height: 320px;
+    overflow-x: auto;
+  }
+
+  .login-content {
+    display: block;
+  }
+
+  .login-left,
+  .login-right {
+    width: 100%;
+  }
+
+  .login-card {
+    width: 92%;
+    margin: 30px auto;
   }
 }
 
@@ -1002,7 +1071,22 @@
 </nav>
 
 </aside>
+<div class="mobile-header">
+  <strong>Secure BioBin HMS</strong>
+  <button onclick="toggleMobileMenu()">☰</button>
+</div>
 
+<div class="mobile-menu" id="mobileMenu">
+  <a href="{{ url_for('dashboard') }}">Executive Dashboard</a>
+  <a href="{{ url_for('live_operations') }}">Live Operations</a>
+  <a href="{{ url_for('ward_management') }}">Ward Management</a>
+  <a href="{{ url_for('collection_management') }}">Collection Management</a>
+  <a href="{{ url_for('security_audit') }}">Security & Audit</a>
+  <a href="{{ url_for('analytics') }}">Analytics Centre</a>
+  <a href="{{ url_for('reports') }}">Reports</a>
+  <a href="{{ url_for('settings') }}">System Settings</a>
+  <a href="{{ url_for('logout') }}">Logout</a>
+</div>
   <main class="main">
 
 {% if page == "dashboard" %}
@@ -2710,6 +2794,7 @@ renderChart("environmentChart", {
 
 </script>
 {% endif %}
+
 <script>
 function updateDashboardStatus(){
   fetch("/api/latest")
@@ -2742,8 +2827,16 @@ function showNotifications(){
   }
 }
 
+function toggleMobileMenu() {
+  const menu = document.getElementById("mobileMenu");
+  if(menu){
+    menu.classList.toggle("show");
+  }
+}
+
 setInterval(updateDashboardStatus, 5000);
 updateDashboardStatus();
 </script>
+
 </body>
 </html>
