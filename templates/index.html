@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>Secure Smart BioBin HMS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #102033;
+      --muted: #536579;
+      --primary: #005eb8;
+      --navy: #003087;
+      --sky: #41b6e6;
+      --oxblood: #8b0000;
+      --green: #00703c;
+      --amber: #ffb000;
+      --border: #d9e4ef;
+      --shadow: rgba(0,0,0,0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --primary: #41b6e6;
+      --navy: #0b3a75;
+      --sky: #7dd3fc;
+      --oxblood: #f87171;
+      --green: #22c55e;
+      --amber: #facc15;
+      --border: #334155;
+      --shadow: rgba(0,0,0,0.35);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    p, small, li, .text-muted {
+      color: var(--muted) !important;
+    }
+
+ .login-page{
+    position:relative;
+    min-height:100vh;
+}
+
+.login-background{
+    position:absolute;
+    inset:0;
+    background:url("/static/login-bg.png");
+    background-size:cover;
+    background-position:center;
+    z-index:1;
+}
+
+.login-content{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:1fr 520px;
+    min-height:100vh;
+}
+
+.login-left{
+    padding:90px 60px;
+    color:white;
+    background:transparent;
+}
+
+.login-right{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding-right:60px;
+}
+
+.login-card{
+    width:100%;
+    max-width:430px;
+    background:white;
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 25px 60px rgba(0,0,0,.20);
+}
+
+.login-logo{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    margin-bottom:50px;
+}
+
+.shield-icon{
+    width:65px;
+    height:65px;
+    border:2px solid white;
+    border-radius:18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:1.7rem;
+}
+
+.login-logo h1{
+    font-size:2rem;
+    font-weight:900;
+    margin:0;
+}
+
+.login-logo p{
+    color:#dbeafe !important;
+}
+
+.login-left h2{
+    font-size:4.4rem;
+    font-weight:900;
+    line-height:1;
+}
+
+.login-left h2 span{
+    color:#57d163;
+}
+
+.hero-text{
+    max-width:560px;
+    color:white !important;
+    font-size:1.15rem;
+    line-height:1.8;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:40px;
+    max-width:700px;
+}
+
+.feature-box{
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:18px;
+    text-align:center;
+    padding:18px;
+    backdrop-filter:blur(10px);
+}
+
+.feature-box span{
+    display:block;
+    margin-top:8px;
+}
+
+.authorised{
+    margin-top:45px;
+    font-weight:700;
+}
+
+.login-btn{
+    height:55px;
+    border-radius:14px;
+    font-weight:800;
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:25px 0;
+}
+
+.divider span{
+    flex:1;
+    height:1px;
+    background:#d8e0ea;
+}
+
+.social-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+.single-social{
+  grid-template-columns:1fr;
+}
+
+.google-icon{
+  color:#4285F4;
+  font-weight:900;
+  margin-right:8px;
+}
+
+.social-row button{
+    height:50px;
+    border:1px solid #d8e0ea;
+    background:white;
+    border-radius:12px;
+    font-weight:700;
+}
+
+.login-footer{
+    text-align:center;
+    margin-top:25px;
+}
+
+
+@media(max-width:950px){
+  .login-wrapper{
+    grid-template-columns:1fr;
+  }
+
+  .login-right{
+    padding:35px;
+    justify-content:center;
+  }
+
+  .smart-bin-main{
+    display:none;
+  }
+
+  .feature-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .login-left h2{
+    font-size:2.8rem;
+  }
+}
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar{
+  width:300px;
+  min-height:100vh;
+  background:url("/static/sidebar-bg.png");
+  background-size:cover;
+  background-position:center bottom;
+  background-repeat:no-repeat;
+  color:white;
+  padding:28px 18px;
+  position:fixed;
+  left:0;
+  top:0;
+  overflow-y:auto;
+}
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.sidebar-logo-icon {
+  width: 52px;
+  height: 52px;
+  border: 2px solid rgba(255,255,255,0.8);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.sidebar h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.sidebar small {
+  color: #dbeafe !important;
+  font-size: 0.78rem;
+}
+
+.sidebar-nav{
+  padding-bottom:180px;
+}
+
+.logout-link{
+  margin-top:8px;
+  margin-bottom:0;
+}
+
+.nav-link-custom{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
+  text-decoration:none;
+  padding:10px 12px;
+  border-radius:14px;
+  font-weight:800;
+  font-size:0.92rem;
+  transition:0.25s ease;
+}
+
+.nav-link-custom span{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  background:rgba(0,94,184,0.62);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:0.95rem;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+  background: rgba(0,110,255,0.72);
+  box-shadow: 0 0 18px rgba(65,182,230,0.45);
+  transform: translateX(3px);
+}
+
+.sidebar-panel{
+  margin-top:14px;
+  padding:10px;
+  border-radius:16px;
+  background:rgba(0,20,65,0.45);
+  border:1px solid rgba(65,182,230,0.20);
+}
+
+.sidebar-panel-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  padding: 12px 6px;
+  font-weight: 800;
+}
+
+.sidebar-panel-link span {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(0,94,184,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-panel-link em {
+  margin-left: auto;
+  background: #1177ff;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+}
+
+.sidebar-panel-link b {
+  margin-left: auto;
+  font-size: 1.4rem;
+}
+
+.logout-link {
+  margin-top: 14px;
+}
+    .main{
+  margin-left:320px;
+  padding:28px;
+  width:auto;
+  max-width:calc(100vw - 320px);
+  overflow-x:hidden;
+}
+.dashboard-mini-bar{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.top-icon-btn{
+  border:none;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#eef6ff;
+  font-size:1rem;
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  transition:0.3s ease;
+}
+
+.notification-btn{
+  position:relative;
+}
+
+.notification-badge{
+  position:absolute;
+  top:-5px;
+  right:-5px;
+  background:#dc3545;
+  color:white;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  font-size:0.7rem;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+}
+
+.top-icon-btn:hover{
+  background:#dbeafe;
+  transform:translateY(-2px);
+}
+    .topbar{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:28px;
+  padding:25px 30px;
+  box-shadow:0 10px 28px var(--shadow);
+  display:block;
+}
+
+.topbar-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+}
+
+
+.admin-mini{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#f5f9ff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:9px 14px;
+}
+
+.admin-mini span{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#005eb8;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.admin-mini small{
+  display:block;
+  font-size:0.75rem;
+  color:#6b7280;
+}
+    .timeline-feed {
+  display: grid;
+  gap: 14px;
+}
+
+.feed-item {
+  background: rgba(65,182,230,0.08);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 16px;
+  font-weight: 600;
+}
+
+.feed-time {
+  color: var(--primary);
+  font-weight: 900;
+  margin-right: 12px;
+}
+.card-hms {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 25px;
+  box-shadow: 0 10px 28px var(--shadow);
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.chart-box {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  padding: 15px;
+  background: #ffffff;
+  border: 1px solid #d9e7f3;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.chart-box canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.trigger-alert {
+  background: #fff3cd !important;
+  border-left: 6px solid #ffb703;
+  color: #5c4300;
+}
+
+.card-hms:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+}
+.kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.kpi-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  background: rgba(65,182,230,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+    .kpi-title {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .kpi-value {
+      color: var(--primary);
+      font-weight: 950;
+      font-size: 2.4rem;
+    }
+
+    .status-pill {
+      background: rgba(0,112,60,0.12);
+      color: var(--green);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .theme-btn {
+      border: none;
+      background: var(--primary);
+      color: white;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 900;
+    }
+.gauge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.gauge-card {
+  background: rgba(65,182,230,0.08);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.gauge-label {
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.gauge-value {
+  color: var(--primary);
+  font-size: 2rem;
+  font-weight: 950;
+  margin-top: 8px;
+}
+
+.telemetry-list {
+  display: grid;
+  gap: 12px;
+}
+
+.telemetry-item {
+  background: rgba(65,182,230,0.08);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 13px 15px;
+  font-weight: 650;
+}
+
+.priority-pill {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 900;
+  background: rgba(0,112,60,0.12);
+  color: var(--green);
+}
+    .bin-shell {
+      height: 280px;
+      border: 4px solid var(--primary);
+      border-radius: 34px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(65,182,230,0.08), rgba(0,94,184,0.05));
+    }
+
+    .bin-fill {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 38%;
+      background: linear-gradient(180deg, var(--sky), var(--primary));
+      transition: height 1s ease;
+    }
+
+    .bin-percent {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 950;
+      color: var(--navy);
+    }
+
+    [data-theme="dark"] .bin-percent {
+      color: white;
+    }
+
+   .ward-card {
+    border-left: 7px solid #198754;
+    transition: 0.3s ease;
+}
+
+.ward-card:hover {
+    transform: translateY(-4px);
+}
+
+.ward-live {
+    border-left: 7px solid #0d6efd;
+}
+
+.ward-safe {
+    border-left: 7px solid #198754;
+}
+
+.ward-warning {
+    border-left: 7px solid #ffc107;
+}
+
+.ward-danger {
+    border-left: 7px solid #dc3545;
+}
+
+.ward-quarantine {
+    border-left: 7px solid #6f42c1;
+}
+
+    .ward-warning {
+      border-left-color: var(--amber);
+    }
+
+    .ward-danger {
+      border-left-color: var(--oxblood);
+    }
+
+    .btn-hms {
+      border-radius: 18px;
+      padding: 13px 17px;
+      font-weight: 850;
+    }
+
+    .btn-chemical {
+      background: var(--oxblood);
+      color: white;
+    }
+
+    .btn-chemical:hover {
+      background: #6f0d10;
+      color: white;
+    }
+
+    canvas {
+      max-height: 280px;
+    }
+
+    @media (max-width: 950px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    min-height: auto;
+    height: auto;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 18px;
+  }
+}
+  </style>
+</head>
+
+<body>
+{% if page == "login" %}
+<div class="login-page">
+
+    <div class="login-background"></div>
+
+    <div class="login-content">
+
+        <div class="login-left">
+
+            <div class="login-logo">
+                <div class="shield-icon">♻</div>
+
+                <div>
+                    <h1>Secure Smart<br>BioBin HMS</h1>
+                    <p>Hospital Waste Operations Platform</p>
+                </div>
+            </div>
+
+            <h2>
+                Smart Waste.<br>
+                <span>Safer Hospitals.</span>
+            </h2>
+
+            <p class="hero-text">
+                Secure, real-time and intelligent healthcare waste monitoring
+                for safer hospital operations, controlled access and smarter
+                collection decisions.
+            </p>
+
+            <div class="feature-grid">
+
+                <div class="feature-box">
+                    📡
+                    <span>Live Monitoring</span>
+                </div>
+
+                <div class="feature-box">
+                    🔒
+                    <span>Secure Access</span>
+                </div>
+
+                <div class="feature-box">
+                    📊
+                    <span>Data Insights</span>
+                </div>
+
+                <div class="feature-box">
+                    🌱
+                    <span>Sustainable Operations</span>
+                </div>
+
+            </div>
+
+            <div class="authorised">
+                🛡 Authorised healthcare personnel only
+            </div>
+
+        </div>
+
+
+        <div class="login-right">
+
+            <div class="login-card">
+
+                <h3>Welcome Back</h3>
+
+                <p>
+                    Sign in to your BioBin HMS account
+                </p>
+
+                {% if error %}
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('login') }}">
+                    <input
+                        type="text"
+                        name="username"
+                        class="form-control mb-3"
+                        placeholder="Email Address"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control mb-3"
+                        placeholder="Password"
+                        required
+                    >
+
+                    <div class="text-end mb-3">
+                        <a href="{{ url_for('forgot_password') }}">Forgot password?</a>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100 login-btn">
+                        Sign In →
+                    </button>
+
+                </form>
+
+                <div class="divider">
+                    <span></span>
+                    <small>or continue with</small>
+                    <span></span>
+                </div>
+
+                <div class="social-row single-social">
+  <button type="button" onclick="alert('Google sign-in will be enabled after hosting setup.')">
+    <span class="google-icon">G</span>
+    Continue with Google
+  </button>
+</div>
+
+                <div class="login-footer">
+                    Secure • Compliant • Connected
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endif %}
+
+{% if page == "forgot_password" %}
+
+<div class="login-page">
+  <div class="login-background"></div>
+
+  <div class="login-content">
+    <div class="login-left">
+      <div class="login-logo">
+        <div class="shield-icon">♻</div>
+        <div>
+          <h1>Secure Smart<br>BioBin HMS</h1>
+          <p>Account Recovery</p>
+        </div>
+      </div>
+
+      <h2>
+        Reset Access.<br>
+        <span>Securely.</span>
+      </h2>
+
+      <p class="hero-text">
+        Submit your registered email address. The administrator will verify your account before password recovery is approved.
+      </p>
+    </div>
+
+    <div class="login-right">
+      <div class="login-card">
+        <h3>Forgot Password</h3>
+        <p>Enter your registered email address.</p>
+
+        {% if message %}
+          <div class="alert alert-success">{{ message }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('forgot_password') }}">
+          <input
+            type="email"
+            name="email"
+            class="form-control mb-3"
+            placeholder="Email Address"
+            required
+          >
+
+          <button type="submit" class="btn btn-primary w-100 login-btn">
+            Submit Reset Request
+          </button>
+        </form>
+
+        <div class="login-footer">
+          <a href="{{ url_for('login') }}">Back to Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% if page != "login" and page != "forgot_password" %}
+
+<aside class="sidebar">
+
+  <div class="sidebar-brand">
+    <div class="sidebar-logo-icon">♻</div>
+    <div>
+      <h3>Secure Smart<br>BioBin HMS</h3>
+      <small>Hospital Waste Operations Platform</small>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="{{ url_for('dashboard') }}" class="nav-link-custom {% if page == 'dashboard' %}active{% endif %}">
+      <span>🏠</span> Executive Dashboard
+    </a>
+
+    <a href="{{ url_for('live_operations') }}" class="nav-link-custom {% if page == 'live_operations' %}active{% endif %}">
+      <span>〽️</span> Live Operations
+    </a>
+
+    <a href="{{ url_for('ward_management') }}" class="nav-link-custom {% if page == 'ward_management' %}active{% endif %}">
+      <span>🏥</span> Ward Management
+    </a>
+
+    <a href="{{ url_for('collection_management') }}" class="nav-link-custom {% if page == 'collection_management' %}active{% endif %}">
+      <span>🗑️</span> Collection Management
+    </a>
+
+    <a href="{{ url_for('security_audit') }}" class="nav-link-custom {% if page == 'security_audit' %}active{% endif %}">
+      <span>🔒</span> Security & Audit
+    </a>
+
+    <a href="{{ url_for('analytics') }}" class="nav-link-custom {% if page == 'analytics' %}active{% endif %}">
+      <span>📊</span> Analytics Centre
+    </a>
+
+    <a href="{{ url_for('reports') }}" class="nav-link-custom {% if page == 'reports' %}active{% endif %}">
+      <span>📄</span> Reports
+    </a>
+
+   <a href="{{ url_for('settings') }}" class="nav-link-custom {% if page == 'settings' %}active{% endif %}">
+  <span>⚙️</span> System Settings
+</a>
+
+<a href="{{ url_for('logout') }}" class="nav-link-custom logout-link">
+  <span>↩</span> Logout
+</a>
+
+</nav>
+
+</aside>
+
+  <main class="main">
+
+{% if page == "dashboard" %}
+<div class="dashboard-mini-bar">
+
+  <span class="status-pill" id="telemetryStatus">
+    ● Awaiting Live Feed
+  </span>
+
+  <button class="top-icon-btn"
+          onclick="toggleTheme()"
+          title="Theme">
+    🌙
+  </button>
+
+  <button class="top-icon-btn notification-btn" onclick="showNotifications()" title="Notifications">
+  🔔
+  <span id="notificationBadge" class="notification-badge">0</span>
+</button>
+
+  <a href="{{ url_for('profile') }}" class="top-icon-btn">
+  👤
+</a>
+</div>
+{% endif %}
+
+<div class="topbar mb-4">
+    <div>
+        {% if page == "dashboard" %}
+          <h2 class="fw-bold mb-1">Hospital Waste Operations Command Centre</h2>
+          <p class="mb-0">Executive overview of hazardous waste safety, security and collection performance.</p>
+        {% elif page == "live_operations" %}
+          <h2 class="fw-bold mb-1">Live Operations Monitoring</h2>
+          <p class="mb-0">Real-time sensor readings, bin status and operational recommendations.</p>
+        {% elif page == "ward_management" %}
+          <h2 class="fw-bold mb-1">Ward Management Overview</h2>
+          <p class="mb-0">Colour-coded ward status for scalable hospital-wide bin monitoring.</p>
+        {% elif page == "collection_management" %}
+          <h2 class="fw-bold mb-1">Collection Management</h2>
+          <p class="mb-0">Priority queue for hazardous waste collection and disposal actions.</p>
+        {% elif page == "security_audit" %}
+          <h2 class="fw-bold mb-1">Security & Audit Control</h2>
+          <p class="mb-0">RFID access history, denied attempts and chain-of-custody evidence.</p>
+        {% elif page == "analytics" %}
+  <h2 class="fw-bold mb-1">Analytics Centre</h2>
+  <p class="mb-0">
+    Database-driven risk analytics combined with traditional collection comparisons.
+  </p>
+
+{% elif page == "reports" %}
+  <h2 class="fw-bold mb-1">Reports</h2>
+  <p class="mb-0">
+    Daily and weekly operational summaries for waste-management reporting.
+  </p>
+
+{% elif page == "profile" %}
+  <h2 class="fw-bold mb-1">Admin Profile</h2>
+  <p class="mb-0">Logged-in administrator details and access level.</p>
+        {% elif page == "settings" %}
+          <h2 class="fw-bold mb-1">System Settings</h2>
+          <p class="mb-0">Theme, broker status and system configuration controls.</p>
+        {% endif %}
+      </div>
+
+    {% if page == "dashboard" %}
+<div class="row g-4 mb-4">
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms kpi-card">
+      <div class="kpi-icon">🗑️</div>
+      <div>
+        <div class="kpi-title">Active Smart Bins</div>
+        <div class="kpi-value">1</div>
+        <p>Bin 01 live fill level: {{ data.fill_level }}%.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms kpi-card">
+      <div class="kpi-icon">🚚</div>
+      <div>
+        <div class="kpi-title">Collection Requests</div>
+        <div class="kpi-value">
+          {% if data.fill_level >= 80 %}
+            1
+          {% else %}
+            0
+          {% endif %}
+        </div>
+        <p>{{ data.action_required }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms kpi-card">
+      <div class="kpi-icon">☣️</div>
+      <div>
+       <div class="kpi-title">Quarantine Events</div>
+<div class="kpi-value">
+  {% if data.quarantine_status == "ACTIVE" %}
+    1
+  {% else %}
+    0
+  {% endif %}
+</div>
+<p>Quarantine status: {{ data.quarantine_status }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+  <div class="card-hms kpi-card">
+    <div class="kpi-icon">🛡️</div>
+
+    <div>
+      <div class="kpi-title">Security Alerts</div>
+
+      <div class="kpi-value">
+        {% if latest_security and latest_security.status == "Rejected" %}
+          1
+        {% else %}
+          0
+        {% endif %}
+      </div>
+
+      <p>
+        {% if latest_security %}
+          Latest: {{ latest_security.action }}
+        {% else %}
+          No RFID security event
+        {% endif %}
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+
+  <div class="col-lg-8">
+    <div class="card-hms">
+      <h4 class="fw-bold mb-3">Live Operational Feed</h4>
+
+      <div class="timeline-feed">
+        <div class="feed-item">
+          <span class="feed-time">Live</span>
+          Bin 01 fill level is currently <strong>{{ data.fill_level }}%</strong>.
+        </div>
+
+        <div class="feed-item">
+          <span class="feed-time">Live</span>
+          Temperature is <strong>{{ data.temperature }}°C</strong> and humidity is <strong>{{ data.humidity }}%</strong>.
+        </div>
+
+        <div class="feed-item">
+          <span class="feed-time">Live</span>
+          Moisture status is <strong>{{ data.moisture_status }}</strong>.
+        </div>
+
+        <div class="feed-item">
+          <span class="feed-time">Action</span>
+          {{ data.action_required }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-hms">
+      <h4 class="fw-bold">Current User</h4>
+
+      <div class="mt-3">
+        <p><strong>Name:</strong> System Administrator</p>
+        <p><strong>Role:</strong> Waste Operations Controller</p>
+        <p><strong>Access Level:</strong> Authorised HMS Access</p>
+        <p><strong>Session:</strong> Active</p>
+        <p><strong>Last Login:</strong> Current session</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endif %}
+    {% if page == "live_operations" %}
+<div class="row g-4 mb-4">
+
+  <div class="col-lg-4">
+    <div class="card-hms">
+      <h4 class="fw-bold">Live BioBin Digital Twin</h4>
+      <p>Visual representation of the current bin fill level.</p>
+
+      <div class="bin-shell mt-3">
+        <div class="bin-fill" id="binFill" style="height: {{ data.fill_level }}%;"></div>
+        <div class="bin-percent" id="fillLevel">{{ data.fill_level }}%</div>
+      </div>
+
+      <div class="mt-3">
+        <span class="priority-pill">Telemetry Status: Live Monitoring</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-hms">
+      <h4 class="fw-bold mb-3">Sensor Telemetry</h4>
+
+      <div class="gauge-grid">
+        <div class="gauge-card">
+          <div class="gauge-label">Fill Level</div>
+          <div class="gauge-value" id="sensorFill">{{ data.fill_level }}%</div>
+        </div>
+
+        <div class="gauge-card">
+          <div class="gauge-label">Temperature</div>
+          <div class="gauge-value" id="sensorTemp">{{ data.temperature }}°C</div>
+        </div>
+
+        <div class="gauge-card">
+          <div class="gauge-label">Humidity</div>
+          <div class="gauge-value" id="sensorHumidity">{{ data.humidity }}%</div>
+        </div>
+
+        <div class="gauge-card">
+          <div class="gauge-label">Moisture</div>
+          <div class="gauge-value" id="sensorMoisture">{{ data.moisture_status }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-hms">
+      <h4 class="fw-bold mb-3">Operational Recommendation</h4>
+
+      <p class="fs-5 mb-3" id="liveAction">{{ data.action_required }}</p>
+
+      <div class="telemetry-list">
+        <div class="telemetry-item">
+          <strong>Moisture:</strong> <span id="liveMoisture">{{ data.moisture_status }}</span>
+        </div>
+
+        <div class="telemetry-item">
+          <strong>Lock Status:</strong> <span id="liveLock">{{ data.lock_status }}</span>
+        </div>
+
+        <div class="telemetry-item">
+          <strong>Quarantine:</strong> <span id="liveQuarantine">{{ data.quarantine_status }}</span>
+        </div>
+
+        <div class="telemetry-item">
+          <strong>Moisture Value:</strong> <span id="liveMoistureValue">{{ data.moisture_value }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="row g-4">
+
+  <div class="col-lg-8">
+    <div class="card-hms">
+      <h4 class="fw-bold mb-3">Live Telemetry Stream</h4>
+
+      <div class="timeline-feed">
+        <div class="feed-item">
+          <span class="feed-time">Live</span>
+          Fill level now reading <strong id="streamFill">{{ data.fill_level }}%</strong>.
+        </div>
+
+        <div class="feed-item">
+          <span class="feed-time">Live</span>
+          Temperature is <strong id="streamTemp">{{ data.temperature }}°C</strong> and humidity is <strong id="streamHumidity">{{ data.humidity }}%</strong>.
+        </div>
+
+        <div class="feed-item">
+          <span class="feed-time">Live</span>
+          Current system action: <strong id="streamAction">{{ data.action_required }}</strong>.
+        </div>
+
+        <div class="feed-item">
+          <span class="feed-time">DB</span>
+          Latest readings are also being stored locally in securebiobin.db.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-hms">
+      <h4 class="fw-bold mb-3">Bin Control State</h4>
+
+      <p><strong>Device ID:</strong> BIOBIN_01</p>
+      <p><strong>Ward:</strong> Ward A</p>
+      <p><strong>Quarantine:</strong> <span id="stateQuarantine">{{ data.quarantine_status }}</span></p>
+      <p><strong>Lock:</strong> <span id="stateLock">{{ data.lock_status }}</span></p>
+      <p><strong>Telemetry:</strong> Live MQTT feed active</p>
+    </div>
+  </div>
+
+</div>
+{% endif %}
+
+    {% if page == "ward_management" %}
+<div class="row g-4 mb-4">
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Total Wards Monitored</div>
+      <div class="kpi-value">6</div>
+      <p>One live ward and five simulated deployment areas.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Live BioBin</div>
+      <div class="kpi-value">1</div>
+      <p>BIOBIN_01 receives live Wokwi and SQLite data.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Simulated BioBins</div>
+      <div class="kpi-value">5</div>
+      <p>Used to show hospital-wide scalability.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">High Risk Wards</div>
+      <div class="kpi-value">2</div>
+      <p>Collection or quarantine workflow required.</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Hospital Ward Deployment View</h4>
+
+      <p class="text-muted">
+        BIOBIN_01 is the live prototype connected to Wokwi, HiveMQ and SQLite. Other wards are simulated deployment examples showing how the system could scale across a hospital.
+      </p>
+
+      <div class="row g-3">
+
+        <div class="col-md-4">
+          <div class="card-hms ward-card ward-live">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="mb-0">Ward A</h5>
+              <span class="badge bg-success">LIVE</span>
+            </div>
+            <p class="mb-1">BIOBIN_01</p>
+            <strong>Fill Level: {{ data.fill_level }}%</strong>
+            <p class="small mb-0 mt-2">{{ data.action_required }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-hms ward-card ward-safe">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="mb-0">ICU</h5>
+              <span class="badge bg-primary">SIMULATED</span>
+            </div>
+            <p class="mb-1">BIOBIN_02</p>
+            <strong>Fill Level: 45%</strong>
+            <p class="small mb-0 mt-2">Safe waste condition</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-hms ward-card ward-warning">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="mb-0">Emergency Unit</h5>
+              <span class="badge bg-primary">SIMULATED</span>
+            </div>
+            <p class="mb-1">BIOBIN_03</p>
+            <strong>Fill Level: 72%</strong>
+            <p class="small mb-0 mt-2">Monitoring required</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-hms ward-card ward-danger">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="mb-0">Laboratory</h5>
+              <span class="badge bg-primary">SIMULATED</span>
+            </div>
+            <p class="mb-1">BIOBIN_04</p>
+            <strong>Fill Level: 82%</strong>
+            <p class="small mb-0 mt-2">Collection required</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-hms ward-card ward-safe">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="mb-0">Pharmacy</h5>
+              <span class="badge bg-primary">SIMULATED</span>
+            </div>
+            <p class="mb-1">BIOBIN_05</p>
+            <strong>Fill Level: 30%</strong>
+            <p class="small mb-0 mt-2">Normal operation</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-hms ward-card ward-quarantine">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="mb-0">Isolation Ward</h5>
+              <span class="badge bg-primary">SIMULATED</span>
+            </div>
+            <p class="mb-1">BIOBIN_06</p>
+            <strong>Status: Quarantine Ready</strong>
+            <p class="small mb-0 mt-2">High-risk waste workflow available</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Ward Risk Summary</h4>
+
+      <div class="telemetry-list">
+        <div class="telemetry-item"><strong>Green:</strong> Safe waste condition</div>
+        <div class="telemetry-item"><strong>Yellow:</strong> Monitoring required</div>
+        <div class="telemetry-item"><strong>Red:</strong> Collection required</div>
+        <div class="telemetry-item"><strong>Purple:</strong> Quarantine risk or restricted handling</div>
+        <div class="telemetry-item"><strong>Live Data:</strong> BIOBIN_01 is connected to the current prototype</div>
+        <div class="telemetry-item"><strong>Simulated Data:</strong> Other wards show future hospital-wide deployment</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Ward Performance Indicators</h4>
+      <div class="chart-box">
+        <canvas id="wardChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Operational Notes</h4>
+      <div class="timeline-feed">
+        <div class="feed-item"><span class="feed-time">LIVE</span> Ward A uses BIOBIN_01 and receives current MQTT/SQLite data.</div>
+        <div class="feed-item"><span class="feed-time">ICU</span> Simulated bin shows safe deployment status.</div>
+        <div class="feed-item"><span class="feed-time">Lab</span> Simulated high-risk clinical waste area requires collection.</div>
+        <div class="feed-item"><span class="feed-time">Isolation</span> Simulated quarantine workflow available for restricted handling.</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+    {% if page == "collection_management" %}
+<div class="row g-4 mb-4">
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms">
+      <div class="kpi-title">Pending Jobs</div>
+      <div class="kpi-value">
+        {% if data.fill_level >= 80 %}1{% else %}0{% endif %}
+      </div>
+      <p>Live collection requests.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms">
+      <div class="kpi-title">Collection Priority</div>
+      <div class="kpi-value">
+        {% if data.fill_level >= 80 %}HIGH{% elif data.fill_level >= 60 %}MEDIUM{% else %}LOW{% endif %}
+      </div>
+      <p>Based on current fill level.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms">
+      <div class="kpi-title">Current Fill</div>
+      <div class="kpi-value">{{ data.fill_level }}%</div>
+      <p>Live database reading.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms">
+      <div class="kpi-title">Quarantine</div>
+      <div class="kpi-value">{{ data.quarantine_status }}</div>
+      <p>Current operational state.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="row g-4 align-items-stretch">
+
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Collection Decision Board</h4>
+
+      <div class="telemetry-list">
+        <div class="telemetry-item"><strong>Device:</strong> BIOBIN_01</div>
+        <div class="telemetry-item"><strong>Location:</strong> Ward A</div>
+        <div class="telemetry-item"><strong>Fill Level:</strong> {{ data.fill_level }}%</div>
+        <div class="telemetry-item"><strong>Action:</strong> {{ data.action_required }}</div>
+        <div class="telemetry-item"><strong>Lock Status:</strong> {{ data.lock_status }}</div>
+
+        {% if data.fill_level >= 80 %}
+        <div class="telemetry-item trigger-alert">
+          <strong>Collection Trigger:</strong> Fill level has reached the 80% threshold. Collection is required.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">BioBin Fill Level Monitoring Trend</h4>
+
+      <div class="chart-box">
+        <canvas id="fillTrendChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="row g-4 mt-2">
+
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Smart Collection Workflow</h4>
+
+      <div class="timeline-feed">
+        <div class="feed-item"><span class="feed-time">1</span> Ward A BioBin assessment</div>
+        <div class="feed-item"><span class="feed-time">2</span> Collection request generated</div>
+        <div class="feed-item"><span class="feed-time">3</span> Temporary waste storage</div>
+        <div class="feed-item"><span class="feed-time">4</span> Licensed disposal contractor</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Collection Notes</h4>
+
+      <div class="telemetry-list">
+        <div class="telemetry-item"><strong>Traditional:</strong> Fixed collection schedule regardless of bin status.</div>
+        <div class="telemetry-item"><strong>Smart:</strong> Collection triggered by live telemetry and risk conditions.</div>
+        <div class="telemetry-item"><strong>Benefit:</strong> Reduced unnecessary collection trips and improved response to hazardous waste conditions.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endif %}
+
+   {% if page == "security_audit" %}
+<div class="row g-4 mb-4">
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Authorised Access</div>
+      <div class="kpi-value">{{ security_summary.authorised }}</div>
+      <p>Granted RFID entries.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Denied Attempts</div>
+      <div class="kpi-value">{{ security_summary.denied }}</div>
+      <p>Unauthorised RFID attempts.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Locked Events</div>
+      <div class="kpi-value">{{ security_summary.locked + security_summary.quarantine }}</div>
+      <p>Auto-lock and quarantine lock actions.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Audit Status</div>
+      <div class="kpi-value">OK</div>
+      <p>Chain-of-custody evidence available.</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">RFID Access Distribution</h4>
+      <div class="chart-box">
+        <canvas id="rfidChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Security Event Timeline</h4>
+
+      <div class="timeline-feed">
+        {% for log in security_logs[:5] %}
+        <div class="feed-item">
+          <span class="feed-time">{{ log.timestamp[-8:-3] }}</span>
+          {{ log.action }} - {{ log.status }}
+        </div>
+        {% endfor %}
+      </div>
+
+      <p class="mt-3 small text-muted">
+        Seeded RFID evidence is used for dashboard testing. Future Wokwi RFID scans will update the same security log table.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-7">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Recent RFID Access Log</h4>
+
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Card UID</th>
+              <th>Action</th>
+              <th>Status</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for log in security_logs %}
+            <tr>
+              <td>{{ log.timestamp[-8:] }}</td>
+              <td>{{ log.card_uid }}</td>
+              <td>{{ log.action }}</td>
+              <td>
+                {% if log.status == "Success" %}
+                  <span class="badge bg-success">Success</span>
+                {% else %}
+                  <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+              </td>
+              <td>{{ log.source }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Chain of Custody</h4>
+      <p>
+        Each access event is logged with the RFID UID, action status and event source.
+        This supports accountability during hazardous healthcare waste handling.
+      </p>
+
+      <div class="telemetry-list">
+        <div class="telemetry-item"><strong>Traceability:</strong> Active</div>
+        <div class="telemetry-item"><strong>Access Control:</strong> RFID enforced</div>
+        <div class="telemetry-item"><strong>Audit Readiness:</strong> Evidence available</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+   {% if page == "analytics" %}
+<div class="row g-4 mb-4">
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Smart Response</div>
+      <div class="kpi-value">5m</div>
+      <p>Estimated alert response time.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Traditional Response</div>
+      <div class="kpi-value">45m</div>
+      <p>Manual inspection delay.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Trip Reduction</div>
+      <div class="kpi-value">60%</div>
+      <p>Estimated reduction in unnecessary collection trips.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Overflow Risk</div>
+      <div class="kpi-value">Low</div>
+      <p>Reduced by continuous live monitoring.</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Smart vs Traditional Detection Delay</h4>
+      <div class="chart-box">
+        <canvas id="delayChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Collection Efficiency Trend</h4>
+      <div class="chart-box">
+        <canvas id="collectionEfficiencyChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Environmental Risk Trend</h4>
+
+<div class="chart-box">
+  <canvas id="environmentChart"></canvas>
+</div>
+
+<p class="mt-3 mb-0">
+  Temperature and humidity trends are generated from saved telemetry records received through MQTT.
+</p>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Route Optimisation Impact</h4>
+      <div class="chart-box">
+        <canvas id="routeChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-12">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Operational Risk Events</h4>
+
+<div class="chart-box">
+  <canvas id="riskEventChart"></canvas>
+</div>
+
+<p class="mt-3 mb-0">
+  This chart summarises MQTT-generated events after they are stored in SQLite, including collection triggers,
+  temperature risks, leakage/quarantine records and rejected RFID access attempts.
+</p>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+    {% if page == "reports" %}
+<div class="row g-4 mb-4">
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms">
+      <div class="kpi-title">Collection Reports</div>
+      <div class="kpi-value">{{ reports.collection_reports }}</div>
+      <p>Generated from stored telemetry records.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms">
+      <div class="kpi-title">RFID Events</div>
+      <div class="kpi-value">{{ reports.rfid_events }}</div>
+      <p>Recorded RFID access events.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms">
+      <div class="kpi-title">Quarantine Events</div>
+      <div class="kpi-value">{{ reports.quarantine_events }}</div>
+      <p>Recorded quarantine activations.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms">
+      <div class="kpi-title">Security Alerts</div>
+      <div class="kpi-value">{{ reports.security_alerts }}</div>
+      <p>Unauthorised RFID access attempts.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="row g-4">
+
+  <div class="col-lg-8">
+    <div class="card-hms">
+
+      <h4 class="fw-bold mb-3">Available Reports</h4>
+
+      <div class="telemetry-list">
+
+        <div class="telemetry-item">
+          Daily Waste Monitoring Report
+        </div>
+
+        <div class="telemetry-item">
+          RFID Security Audit Report
+        </div>
+
+        <div class="telemetry-item">
+          Collection Efficiency Report
+        </div>
+
+        <div class="telemetry-item">
+          Environmental Monitoring Report
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-hms">
+
+      <h4 class="fw-bold mb-3">Export Actions</h4>
+
+      <a href="{{ url_for('daily_report') }}" class="btn btn-primary btn-hms mb-2 w-100">
+  Generate Daily Report
+</a>
+
+<a href="{{ url_for('export_csv') }}" class="btn btn-outline-primary btn-hms mb-2 w-100">
+  Export CSV
+</a>
+
+<a href="{{ url_for('pdf_report') }}" class="btn btn-outline-secondary btn-hms w-100">
+  Export PDF
+</a>
+
+    </div>
+  </div>
+
+</div>
+
+{% endif %}
+
+{% if page == "daily_report" or page == "pdf_report" %}
+<div class="card-hms">
+  <h3 class="fw-bold mb-3">
+    {% if page == "daily_report" %}
+      Daily Secure BioBin Report
+    {% else %}
+      Printable Secure BioBin Report
+    {% endif %}
+  </h3>
+
+  <p>
+    This report summarises the current Secure Smart BioBin operating status,
+    telemetry readings, collection condition and RFID access evidence.
+  </p>
+
+  <div class="telemetry-list">
+    <div class="telemetry-item"><strong>Device:</strong> BIOBIN_01</div>
+    <div class="telemetry-item"><strong>Fill Level:</strong> {{ data.fill_level }}%</div>
+    <div class="telemetry-item"><strong>Temperature:</strong> {{ data.temperature }}°C</div>
+    <div class="telemetry-item"><strong>Humidity:</strong> {{ data.humidity }}%</div>
+    <div class="telemetry-item"><strong>Moisture Status:</strong> {{ data.moisture_status }}</div>
+    <div class="telemetry-item"><strong>Lock Status:</strong> {{ data.lock_status }}</div>
+    <div class="telemetry-item"><strong>Quarantine:</strong> {{ data.quarantine_status }}</div>
+    <div class="telemetry-item"><strong>Action Required:</strong> {{ data.action_required }}</div>
+  </div>
+
+  <h4 class="fw-bold mt-4">Security Summary</h4>
+
+  <div class="telemetry-list">
+    <div class="telemetry-item"><strong>Authorised Access:</strong> {{ security_summary.authorised }}</div>
+    <div class="telemetry-item"><strong>Denied Attempts:</strong> {{ security_summary.denied }}</div>
+    <div class="telemetry-item"><strong>Auto/Quarantine Locks:</strong> {{ security_summary.locked + security_summary.quarantine }}</div>
+  </div>
+
+  <h4 class="fw-bold mt-4">Recent RFID Evidence</h4>
+
+  <div class="table-responsive">
+    <table class="table table-sm">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Card UID</th>
+          <th>Action</th>
+          <th>Status</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in security_logs %}
+        <tr>
+          <td>{{ log.timestamp }}</td>
+          <td>{{ log.card_uid }}</td>
+          <td>{{ log.action }}</td>
+          <td>{{ log.status }}</td>
+          <td>{{ log.source }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page == "pdf_report" %}
+  <button onclick="window.print()" class="btn btn-primary btn-hms mt-3">
+    Print / Save as PDF
+  </button>
+  {% endif %}
+
+  <a href="{{ url_for('reports') }}" class="btn btn-outline-primary btn-hms mt-3">
+    Back to Reports
+  </a>
+</div>
+{% endif %}
+{% if page == "profile" %}
+<div class="row g-4">
+
+  <div class="col-lg-4">
+    <div class="card-hms text-center">
+      <div style="font-size:4rem;">👤</div>
+      <h4 class="fw-bold mt-3">System Administrator</h4>
+      <p>Waste Operations Controller</p>
+      <span class="status-pill">● Active Session</span>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card-hms">
+      <h4 class="fw-bold mb-3">Administrator Access Details</h4>
+
+      <div class="telemetry-list">
+        <div class="telemetry-item"><strong>Account Type:</strong> Admin User</div>
+        <div class="telemetry-item"><strong>Access Level:</strong> Authorised HMS Access</div>
+        <div class="telemetry-item"><strong>Assigned Role:</strong> Waste Operations Controller</div>
+        <div class="telemetry-item"><strong>System Permission:</strong> Dashboard monitoring, reports, security audit and collection actions</div>
+        <div class="telemetry-item"><strong>Last Login:</strong> Current session</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endif %}
+    {% if page == "settings" %}
+<div class="row g-4 mb-4">
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Device ID</div>
+      <div class="kpi-value">BIOBIN_01</div>
+      <p>Primary live prototype bin.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Bin Height</div>
+      <div class="kpi-value">200cm</div>
+      <p>Used for fill level calculation.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Collection Threshold</div>
+      <div class="kpi-value">80%</div>
+      <p>Triggers collection action.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="card-hms h-100">
+      <div class="kpi-title">Temperature Limit</div>
+      <div class="kpi-value">30°C</div>
+      <p>Triggers environmental risk alert.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="row g-4">
+
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">System Configuration</h4>
+
+      <div class="telemetry-list">
+        <div class="telemetry-item"><strong>System Name:</strong> Secure Smart BioBin HMS</div>
+        <div class="telemetry-item"><strong>MQTT Broker:</strong> HiveMQ Cloud</div>
+        <div class="telemetry-item"><strong>Database:</strong> SQLite local database</div>
+        <div class="telemetry-item"><strong>Dashboard Mode:</strong> Live MQTT + Historical Analytics</div>
+        <div class="telemetry-item"><strong>Theme:</strong> Controlled using the header theme button</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-hms h-100">
+      <h4 class="fw-bold mb-3">Deployment Configuration</h4>
+
+      <div class="telemetry-list">
+        <div class="telemetry-item"><strong>Current Mode:</strong> Local Flask prototype</div>
+        <div class="telemetry-item"><strong>Current Database:</strong> SQLite</div>
+        <div class="telemetry-item"><strong>Cloud Plan:</strong> Railway deployment</div>
+        <div class="telemetry-item"><strong>Future Database:</strong> PostgreSQL</div>
+        <div class="telemetry-item"><strong>Access:</strong> Laptop, tablet and phone via web browser</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endif %}
+  </main>
+</div>
+{% endif %}
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  }
+
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+</script>
+<script>
+async function updateLiveData() {
+  try {
+    const response = await fetch("/api/latest");
+    const data = await response.json();
+
+    if (document.getElementById("fillLevel")) {
+      document.getElementById("fillLevel").innerText = data.fill_level + "%";
+    }
+
+    if (document.getElementById("binFill")) {
+      document.getElementById("binFill").style.height = data.fill_level + "%";
+    }
+
+    if (document.getElementById("sensorFill")) {
+      document.getElementById("sensorFill").innerText = data.fill_level + "%";
+    }
+
+    if (document.getElementById("sensorTemp")) {
+      document.getElementById("sensorTemp").innerText = data.temperature + "°C";
+    }
+
+    if (document.getElementById("sensorHumidity")) {
+      document.getElementById("sensorHumidity").innerText = data.humidity + "%";
+    }
+
+    if (document.getElementById("sensorMoisture")) {
+      document.getElementById("sensorMoisture").innerText = data.moisture_status;
+    }
+
+  } catch (error) {
+    console.log("Live update error:", error);
+  }
+}
+
+setInterval(updateLiveData, 2000);
+updateLiveData();
+</script>
+
+{% if page == "collection_management" %}
+<script>
+if (document.getElementById("fillTrendChart")) {
+
+  const fillLabels = [
+    {% for item in history %}
+      "{{ item.timestamp[-8:] }}",
+    {% endfor %}
+  ];
+
+  const fillData = [
+    {% for item in history %}
+      {{ item.fill_level }},
+    {% endfor %}
+  ];
+
+  const fillCanvas = document.getElementById("fillTrendChart");
+
+  new Chart(fillCanvas, {
+    type: "line",
+    data: {
+      labels: fillLabels,
+      datasets: [{
+        label: "Fill Level (%)",
+        data: fillData,
+        borderColor: "#0072CE",
+        backgroundColor: "rgba(0, 114, 206, 0.12)",
+        pointBackgroundColor: "#0072CE",
+        pointBorderColor: "#ffffff",
+        pointRadius: 5,
+        pointHoverRadius: 8,
+        borderWidth: 3,
+        tension: 0.42,
+        fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: {
+        duration: 1400,
+        easing: "easeOutQuart"
+      },
+      interaction: {
+        mode: "index",
+        intersect: false
+      },
+      plugins: {
+        legend: {
+          display: true,
+          position: "bottom"
+        },
+        title: {
+          display: true,
+          text: "BioBin Fill Level Monitoring Trend"
+        },
+        tooltip: {
+          enabled: true,
+          callbacks: {
+            label: function(context) {
+              return "Fill Level: " + context.parsed.y + "%";
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: "Monitoring Time"
+          },
+          ticks: {
+            maxRotation: 0,
+            autoSkip: true,
+            maxTicksLimit: 6
+          },
+          grid: {
+            display: false
+          }
+        },
+        y: {
+          beginAtZero: true,
+          max: 100,
+          title: {
+            display: true,
+            text: "Fill Level (%)"
+          },
+          ticks: {
+            callback: function(value) {
+              return value + "%";
+            }
+          }
+        }
+      }
+    }
+  });
+
+}
+</script>
+{% endif %}
+{% if page == "analytics" %}
+<script>
+const analyticsLabels = [
+  {% for item in history %}
+    "{{ item.timestamp[-8:] }}",
+  {% endfor %}
+];
+
+const analyticsTempData = [
+  {% for item in history %}
+    {{ item.temperature }},
+  {% endfor %}
+];
+
+const analyticsHumidityData = [
+  {% for item in history %}
+    {{ item.humidity }},
+  {% endfor %}
+];
+
+function renderChart(id, config) {
+  const canvas = document.getElementById(id);
+  if (canvas) {
+    new Chart(canvas, config);
+  }
+}
+
+renderChart("delayChart", {
+  type: "bar",
+  data: {
+    labels: ["Traditional", "Smart BioBin"],
+    datasets: [{
+      label: "Response Time (Minutes)",
+      data: [45, 5],
+      backgroundColor: ["#dc3545", "#0072CE"],
+      borderRadius: 12
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 1400, easing: "easeOutQuart" },
+    plugins: {
+      title: { display: true, text: "Smart vs Traditional Detection Delay" },
+      legend: { display: false }
+    },
+    scales: {
+      x: { title: { display: true, text: "Detection Method" } },
+      y: {
+        beginAtZero: true,
+        title: { display: true, text: "Response Time (Minutes)" }
+      }
+    }
+  }
+});
+
+renderChart("collectionEfficiencyChart", {
+  type: "line",
+  data: {
+    labels: ["Test 1", "Test 2", "Test 3", "Test 4", "Test 5"],
+    datasets: [
+      {
+        label: "Traditional Collection Trips",
+        data: [1, 2, 3, 4, 5],
+        borderColor: "#dc3545",
+        backgroundColor: "rgba(220, 53, 69, 0.10)",
+        pointBackgroundColor: "#dc3545",
+        pointRadius: 5,
+        pointHoverRadius: 8,
+        borderWidth: 3,
+        tension: 0.4,
+        fill: false
+      },
+      {
+        label: "Smart BioBin Collection Trips",
+        data: [0, 0, 1, 2, 2],
+        borderColor: "#0072CE",
+        backgroundColor: "rgba(0, 114, 206, 0.10)",
+        pointBackgroundColor: "#0072CE",
+        pointRadius: 5,
+        pointHoverRadius: 8,
+        borderWidth: 3,
+        tension: 0.4,
+        fill: false
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 1600, easing: "easeOutQuart" },
+    plugins: {
+      title: { display: true, text: "Collection Efficiency Trend" },
+      legend: { position: "bottom" }
+    },
+    scales: {
+      x: { title: { display: true, text: "Test Scenario" } },
+      y: {
+        beginAtZero: true,
+        title: { display: true, text: "Cumulative Collection Trips" }
+      }
+    }
+  }
+});
+
+renderChart("environmentChart", {
+  type: "line",
+  data: {
+    labels: analyticsLabels,
+    datasets: [
+      {
+        label: "Temperature (°C)",
+        data: analyticsTempData,
+        borderColor: "#fd7e14",
+        backgroundColor: "rgba(253, 126, 20, 0.10)",
+        pointBackgroundColor: "#fd7e14",
+        pointRadius: 4,
+        pointHoverRadius: 7,
+        borderWidth: 3,
+        tension: 0.5,
+        fill: false
+      },
+      {
+        label: "Humidity (%)",
+        data: analyticsHumidityData,
+        borderColor: "#198754",
+        backgroundColor: "rgba(25, 135, 84, 0.10)",
+        pointBackgroundColor: "#198754",
+        pointRadius: 4,
+        pointHoverRadius: 7,
+        borderWidth: 3,
+        tension: 0.5,
+        fill: false
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 1600, easing: "easeOutQuart" },
+    interaction: { mode: "index", intersect: false },
+    plugins: {
+      title: { display: true, text: "Environmental Risk Trend" },
+      legend: { position: "bottom" }
+    },
+    scales: {
+      x: {
+        title: { display: true, text: "Monitoring Time" },
+        ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 6 }
+      },
+      y: {
+        beginAtZero: true,
+        title: { display: true, text: "Sensor Reading" }
+      }
+    }
+  }
+});
+
+renderChart("routeChart", {
+  type: "bar",
+  data: {
+    labels: ["Traditional Fixed Route", "Smart BioBin Route"],
+    datasets: [{
+      label: "Estimated Collection Distance (km)",
+      data: [120, 70],
+      backgroundColor: ["#dc3545", "#0072CE"],
+      borderRadius: 12
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 1500, easing: "easeOutQuart" },
+    plugins: {
+      title: { display: true, text: "Route Optimisation Impact" },
+      legend: { display: false }
+    },
+    scales: {
+      x: { title: { display: true, text: "Collection Method" } },
+      y: {
+        beginAtZero: true,
+        title: { display: true, text: "Estimated Distance Travelled (km)" }
+      }
+    }
+  }
+});
+
+renderChart("riskEventChart", {
+  type: "bar",
+  data: {
+    labels: ["Collection Required", "Temperature Risk", "Leakage/Quarantine", "Unauthorised Access"],
+    datasets: [{
+      label: "Operational Risk Events",
+      data: [
+  {{ analytics.collection_required }},
+  {{ analytics.temperature_risk }},
+  {{ analytics.leakage_quarantine }},
+  {{ analytics.unauthorised_access }}
+],
+      backgroundColor: ["#0072CE", "#fd7e14", "#6f42c1", "#dc3545"],
+      borderRadius: 12
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 1500, easing: "easeOutQuart" },
+    plugins: {
+      title: { display: true, text: "Operational Risk Events" },
+      legend: { display: false }
+    },
+    scales: {
+      x: { title: { display: true, text: "Risk Category" } },
+      y: {
+        beginAtZero: true,
+        title: { display: true, text: "Number of Events" }
+      }
+    }
+  }
+});
+</script>
+{% endif %}
+{% if page == "security_audit" %}
+<script>
+if (document.getElementById("rfidChart")) {
+  new Chart(document.getElementById("rfidChart"), {
+    type: "doughnut",
+    data: {
+      labels: ["Access Granted", "Access Denied", "Auto Locked", "Quarantine Lock"],
+      datasets: [{
+        data: [
+          {{ security_summary.authorised }},
+          {{ security_summary.denied }},
+          {{ security_summary.locked }},
+          {{ security_summary.quarantine }}
+        ],
+        backgroundColor: ["#198754", "#dc3545", "#0072CE", "#6f42c1"],
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: {
+        duration: 1400,
+        easing: "easeOutQuart"
+      },
+      plugins: {
+        title: {
+          display: true,
+          text: "RFID Access Control Events"
+        },
+        legend: {
+          position: "bottom"
+        },
+        tooltip: {
+          enabled: true
+        }
+      }
+    }
+  });
+}
+</script>
+{% endif %}
+{% if page == "ward_management" %}
+<script>
+if (document.getElementById("wardChart")) {
+  new Chart(document.getElementById("wardChart"), {
+    type: "bar",
+    data: {
+      labels: [
+        "Pharmacy",
+        "ICU",
+        "Ward A (Live)",
+        "Emergency Unit",
+        "Laboratory",
+        "Isolation Ward"
+      ],
+      datasets: [{
+        label: "Risk Score",
+        data: [22, 45, {{ data.fill_level }}, 72, 82, 95],
+        backgroundColor: [
+          "#198754",
+          "#198754",
+          "#0d6efd",
+          "#ffc107",
+          "#dc3545",
+          "#6f42c1"
+        ],
+        borderRadius: 10,
+        barThickness: 22
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: {
+        duration: 1600,
+        easing: "easeOutQuart"
+      },
+      plugins: {
+        title: {
+          display: true,
+          text: "Ward Risk Priority Overview"
+        },
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return "Risk Score: " + context.parsed.x + "/100";
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          max: 100,
+          title: {
+            display: true,
+            text: "Risk Score"
+          }
+        },
+        y: {
+          title: {
+            display: true,
+            text: "Hospital Wards"
+          }
+        }
+      }
+    }
+  });
+}
+</script>
+{% endif %}
+{% if page == "analytics" %}
+<script>
+const analyticsLabels = [
+  {% for item in history %}
+    "{{ item.timestamp[-8:] }}",
+  {% endfor %}
+];
+
+const analyticsFillData = [
+  {% for item in history %}
+    {{ item.fill_level }},
+  {% endfor %}
+];
+
+const analyticsTempData = [
+  {% for item in history %}
+    {{ item.temperature }},
+  {% endfor %}
+];
+
+const analyticsHumidityData = [
+  {% for item in history %}
+    {{ item.humidity }},
+  {% endfor %}
+];
+
+function renderChart(id, config) {
+  const canvas = document.getElementById(id);
+  if (canvas) {
+    new Chart(canvas, config);
+  }
+}
+
+renderChart("delayChart", {
+  type: "bar",
+  data: {
+    labels: ["Traditional", "Smart BioBin"],
+    datasets: [{
+      label: "Response Time (Minutes)",
+      data: [45, 5],
+      backgroundColor: ["#dc3545", "#0072CE"],
+      borderRadius: 12
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: {
+      duration: 1400,
+      easing: "easeOutQuart"
+    },
+    plugins: {
+      title: {
+        display: true,
+        text: "Smart vs Traditional Detection Delay"
+      },
+      legend: {
+        display: false
+      },
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            return context.parsed.y + " minutes";
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        title: {
+          display: true,
+          text: "Detection Method"
+        }
+      },
+      y: {
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: "Response Time (Minutes)"
+        }
+      }
+    }
+  }
+});
+
+
+
+renderChart("environmentChart", {
+  type: "line",
+  data: {
+    labels: analyticsLabels,
+    datasets: [
+      {
+        label: "Temperature (°C)",
+        data: analyticsTempData,
+        borderColor: "#fd7e14",
+        backgroundColor: "rgba(253, 126, 20, 0.10)",
+        pointBackgroundColor: "#fd7e14",
+        pointRadius: 4,
+        pointHoverRadius: 7,
+        borderWidth: 3,
+        tension: 0.5,
+        fill: false
+      },
+      {
+        label: "Humidity (%)",
+        data: analyticsHumidityData,
+        borderColor: "#198754",
+        backgroundColor: "rgba(25, 135, 84, 0.10)",
+        pointBackgroundColor: "#198754",
+        pointRadius: 4,
+        pointHoverRadius: 7,
+        borderWidth: 3,
+        tension: 0.5,
+        fill: false
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: {
+      duration: 1600,
+      easing: "easeOutQuart"
+    },
+    interaction: {
+      mode: "index",
+      intersect: false
+    },
+    plugins: {
+      title: {
+        display: true,
+        text: "Environmental Monitoring Trend"
+      },
+      legend: {
+        position: "bottom"
+      }
+    },
+    scales: {
+      x: {
+        title: {
+          display: true,
+          text: "Monitoring Time"
+        },
+        ticks: {
+          maxRotation: 0,
+          autoSkip: true,
+          maxTicksLimit: 6
+        }
+      },
+      y: {
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: "Sensor Reading"
+        }
+      }
+    }
+  }
+});
+
+
+</script>
+{% endif %}
+<script>
+function updateDashboardStatus(){
+  fetch("/api/latest")
+    .then(response => response.json())
+    .then(data => {
+      const telemetryStatus = document.getElementById("telemetryStatus");
+      const notificationBadge = document.getElementById("notificationBadge");
+
+      if(telemetryStatus){
+        telemetryStatus.innerHTML = "● " + (data.telemetry_status || "Awaiting Live Feed");
+      }
+
+      if(notificationBadge){
+        notificationBadge.innerText = data.alert_count || 0;
+        notificationBadge.style.display = (data.alert_count > 0) ? "inline-flex" : "none";
+      }
+
+      window.latestAlerts = data.alerts || [];
+    })
+    .catch(error => {
+      console.log("Dashboard status update failed:", error);
+    });
+}
+
+function showNotifications(){
+  if(!window.latestAlerts || window.latestAlerts.length === 0){
+    alert("No active notifications at the moment.");
+  } else {
+    alert(window.latestAlerts.join("\n"));
+  }
+}
+
+setInterval(updateDashboardStatus, 5000);
+updateDashboardStatus();
+</script>
+</body>
+</html>
