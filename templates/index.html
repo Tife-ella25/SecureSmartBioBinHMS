@@ -709,6 +709,7 @@
     }
 
     @media (max-width: 950px) {
+
   .layout {
     display: block;
   }
@@ -718,16 +719,46 @@
     width: 100%;
     min-height: auto;
     height: auto;
+    left: auto;
+    top: auto;
+    overflow: visible;
+    padding: 22px 18px;
+    background-position: center bottom;
   }
 
   .main {
     margin-left: 0;
     width: 100%;
-    padding: 18px;
+    max-width: 100%;
+    padding: 16px;
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    padding: 20px;
+  }
+
+  .topbar h2 {
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+
+  .dashboard-mini-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .card-hms {
+    margin-bottom: 15px;
+  }
+
+  .chart-box {
+    height: 280px;
   }
 }
-  </style>
-</head>
+
+</style>
+</head> 
 
 <body>
 {% if page == "login" %}
