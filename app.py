@@ -423,38 +423,31 @@ def pdf_report():
 
 @app.route("/forgot-password", methods=["GET", "POST"])
 def forgot_password():
-
     message = None
     error = None
 
     if request.method == "POST":
 
-    email = request.form.get("email")
+        email = request.form.get("email")
+        
 
-    if email != USERNAME:
+        if email != USERNAME:
+            
+            error = "Email address not recognised."
+        else:
+            try:
+                send_reset_email(email)
+                message = (
+                    f"Password reset request received for {email}. "
+                    f"The administrator has been notified."
+                )
+            except Exception as e:
+                print("Email sending failed:", e)
+                error = (
+                    "Password reset request could not be sent. "
+                    "Please try again later."
+                )
 
-        error = "Email address not recognised."
-
-    else:
-
-        try:
-
-            send_reset_email(email)
-
-            message = (
-                f"Password reset request received for {email}. "
-                f"The administrator has been notified."
-            )
-
-        except Exception as e:
-
-            print("Email sending failed:", e)
-
-            error = (
-                "Password reset request could not be sent. "
-                "Please try again later."
-            )
-           
     return render_template(
         "index.html",
         page="forgot_password",

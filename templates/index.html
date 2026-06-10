@@ -962,6 +962,11 @@
                 </div>
                 {% endif %}
 
+                {% if message %}
+                <div class="alert alert-success">
+                {{ message }}
+                </div>
+                {% endif %}
                 <form method="POST" action="{{ url_for('login') }}">
                     <input
     type="email"
