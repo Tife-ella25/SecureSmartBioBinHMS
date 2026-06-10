@@ -713,6 +713,9 @@
   display: none;
 }
 
+.mobile-login-jump {
+  display: none;
+}
     @media (max-width: 950px) {
 
   .layout {
@@ -746,15 +749,20 @@
   }
 
   .mobile-menu {
-    display: none;
-    background: #003b7a;
-    padding: 12px;
-  }
+  display: none;
+  background:
+    linear-gradient(rgba(0, 47, 108, 0.88), rgba(0, 47, 108, 0.9)),
+    url("/static/sidebar-bg.png");
+  background-size: cover;
+  background-position: center bottom;
+  padding: 18px;
+}
 
   .mobile-menu.show {
-    display: grid;
-    gap: 10px;
-  }
+  display: grid;
+  gap: 10px;
+  min-height: calc(100vh - 82px);
+}
 
   .mobile-menu a {
     color: white;
@@ -811,6 +819,10 @@
     overflow-x: auto;
   }
 
+  .chart-box canvas {
+    max-width: 100%;
+  }
+
    .login-page {
     min-height: auto;
     overflow-x: hidden;
@@ -851,9 +863,20 @@
 
   .table-responsive,
   .card-hms table {
-    overflow-x: auto;
-    display: block;
-  }
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.mobile-login-jump {
+  display: inline-block;
+  margin-top: 24px;
+  background: #ffffff;
+  color: #002f6c;
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-weight: 900;
+  text-decoration: none;
+}
 }
 
 </style>
@@ -916,13 +939,16 @@
             <div class="authorised">
                 🛡 Authorised healthcare personnel only
             </div>
+            <a href="#loginCard" class="mobile-login-jump">
+  Continue to Sign In ↓
+</a>
 
         </div>
 
 
         <div class="login-right">
 
-            <div class="login-card">
+            <div class="login-card" id="loginCard">
 
                 <h3>Welcome Back</h3>
 
