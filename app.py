@@ -4,6 +4,8 @@ import json
 import csv
 import io
 import sqlite3
+import smtplib
+from email.message import EmailMessage
 from database import (
     init_db,
     save_telemetry,
@@ -29,8 +31,12 @@ MQTT_TOPIC = "securebiobin/bin01/status"
 MQTT_ACCESS_TOPIC = "securebiobin/bin01/access"
 DB_NAME = "securebiobin.db"
 
-USERNAME = "admin"
+USERNAME = "chidebereboluwatife@gmail.com"
 PASSWORD = "securebiobin123"
+
+GMAIL_ADDRESS = "chidebereboluwatife@gmail.com"
+GMAIL_APP_PASSWORD = "pmzj qqly wjil ecvg"
+ADMIN_EMAIL = "chidebereboluwatife@gmail.com"
 
 latest_data = {
     "fill_level": 0,
@@ -134,6 +140,28 @@ def on_message(client, userdata, msg):
     except Exception as e:
         print("Error processing MQTT message:", e)
             
+def send_reset_email(requested_email):
+    msg = EmailMessage()
+    msg["Subject"] = "Secure BioBin HMS Password Reset Request"
+    msg["From"] = GMAIL_ADDRESS
+    msg["To"] = ADMIN_EMAIL
+
+    msg.set_content(f"""
+A password reset request has been submitted.
+
+Requested account email:
+{requested_email}
+
+System:
+Secure Smart BioBin HMS
+
+Action required:
+The administrator should verify the account and reset access if approved.
+""")
+
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+        smtp.login(GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
+        smtp.send_message(msg)
 
 def login_required():
     return session.get("logged_in")
@@ -143,14 +171,14 @@ def login():
     error = None
 
     if request.method == "POST":
-        username = request.form.get("username")
+        email = request.form.get("email")
         password = request.form.get("password")
 
-        if username == USERNAME and password == PASSWORD:
+        if email == USERNAME and password == PASSWORD:
             session["logged_in"] = True
             return redirect(url_for("dashboard"))
 
-        error = "Invalid username or password"
+        error = "Invalid email or password"
 
     return render_template("index.html", page="login", error=error)
 
@@ -395,18 +423,44 @@ def pdf_report():
 
 @app.route("/forgot-password", methods=["GET", "POST"])
 def forgot_password():
+
     message = None
+    error = None
 
     if request.method == "POST":
-        email = request.form.get("email")
-        message = f"Password reset request received for {email}. The system administrator will review and reset the account."
 
+    email = request.form.get("email")
+
+    if email != USERNAME:
+
+        error = "Email address not recognised."
+
+    else:
+
+        try:
+
+            send_reset_email(email)
+
+            message = (
+                f"Password reset request received for {email}. "
+                f"The administrator has been notified."
+            )
+
+        except Exception as e:
+
+            print("Email sending failed:", e)
+
+            error = (
+                "Password reset request could not be sent. "
+                "Please try again later."
+            )
+           
     return render_template(
         "index.html",
         page="forgot_password",
-        message=message
+        message=message,
+        error=error
     )
-
 
 @app.route("/logout")
 def logout():

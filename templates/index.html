@@ -964,12 +964,12 @@
 
                 <form method="POST" action="{{ url_for('login') }}">
                     <input
-                        type="text"
-                        name="username"
-                        class="form-control mb-3"
-                        placeholder="Email Address"
-                        required
-                    >
+    type="email"
+    name="email"
+    class="form-control mb-3"
+    placeholder="Email Address"
+    required
+>
 
                     <input
                         type="password"
@@ -991,19 +991,7 @@
 
                 </form>
 
-                <div class="divider">
-                    <span></span>
-                    <small>or continue with</small>
-                    <span></span>
-                </div>
-
-                <div class="social-row single-social">
-  <button type="button" onclick="alert('Google sign-in will be enabled after hosting setup.')">
-    <span class="google-icon">G</span>
-    Continue with Google
-  </button>
-</div>
-
+                
                 <div class="login-footer">
                     Secure • Compliant • Connected
                 </div>
@@ -1049,6 +1037,10 @@
 
         {% if message %}
           <div class="alert alert-success">{{ message }}</div>
+        {% endif %}
+
+        {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
         {% endif %}
 
         <form method="POST" action="{{ url_for('forgot_password') }}">
