@@ -811,18 +811,48 @@
     overflow-x: auto;
   }
 
-  .login-content {
-    display: block;
+   .login-page {
+    min-height: auto;
+    overflow-x: hidden;
   }
 
-  .login-left,
-  .login-right {
+  .login-content {
+    display: flex;
+    flex-direction: column;
     width: 100%;
   }
 
+  .login-left {
+    width: 100%;
+    min-height: auto;
+    padding: 45px 28px;
+  }
+
+  .login-right {
+    width: 100%;
+    min-height: auto;
+    padding: 20px;
+  }
+
   .login-card {
-    width: 92%;
-    margin: 30px auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 30px auto;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  table {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .table-responsive,
+  .card-hms table {
+    overflow-x: auto;
+    display: block;
   }
 }
 
